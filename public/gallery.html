@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light dark" />
+  <title>samplevis 0.1.1 (beta) · preset gallery &amp; visual templates</title>
+  <script>
+    try {
+      const saved = localStorage.getItem('samplevis_theme');
+      const theme = saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="color-scheme"]').content = saved === 'light' || saved === 'dark' ? saved : 'light dark';
+    } catch {}
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%235e8a7d'/><path d='M9 21V11h5a4 4 0 0 1 0 8H9' fill='none' stroke='white' stroke-width='2.4'/></svg>" />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    html,
+    body {
+      height: auto;
+      min-height: 100dvh;
+      overflow-y: auto !important;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      flex: 0 0 auto;
+    }
+
+    .gallery-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: clamp(20px, 4vw, 36px) clamp(14px, 3.5vw, 24px) 64px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(20px, 3vw, 32px);
+    }
+
+    .gallery-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 20px;
+      box-shadow: inset 0 -1px 0 var(--rim-edge);
+    }
+
+    .gallery-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .gallery-title {
+      font-family: var(--font-brand);
+      font-weight: 600;
+      font-size: clamp(20px, 2.8vw, 24px);
+      letter-spacing: -0.02em;
+      color: var(--ink-loud);
+    }
+
+    .gallery-subtitle {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .gallery-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .gallery-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      background: var(--well);
+      padding: 3px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-field);
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .gallery-tab-btn {
+      background: transparent;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard);
+    }
+
+    .gallery-tab-btn:hover {
+      color: var(--ink-loud);
+    }
+
+    .gallery-tab-btn.active {
+      background: var(--surface-raised);
+      color: var(--ink-loud);
+      font-weight: 500;
+      box-shadow: var(--shadow-raised);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 272px), 1fr));
+      gap: 18px;
+    }
+
+    .gallery-card-wrap {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-card);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-xl);
+      overflow: visible;
+      box-shadow: var(--shadow-raised);
+      transition:
+        transform var(--dur-base) var(--ease-out),
+        box-shadow var(--dur-base) var(--ease-out),
+        border-color var(--dur-fast) var(--ease-standard);
+    }
+
+    .gallery-card-wrap:hover,
+    .gallery-card-wrap:focus-within {
+      z-index: 25;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-raised-hover);
+      border-color: var(--line-hover);
+    }
+
+    .gallery-card {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      background: transparent;
+      border: 0;
+      border-radius: var(--radius-xl);
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      text-decoration: none;
+      color: inherit;
+      overflow: hidden;
+    }
+
+    .gallery-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 4px;
+    }
+
+    .gallery-card-title {
+      font-family: var(--font-brand);
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--ink-loud);
+      letter-spacing: -0.012em;
+      text-wrap: balance;
+    }
+
+    .gallery-card-desc {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      padding: 0 16px 12px;
+      flex: 0 0 auto;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      line-clamp: 2;
+      overflow: hidden;
+    }
+
+    .gallery-card.is-user-preset .gallery-card-title,
+    .gallery-card.is-user-preset .gallery-card-desc {
+      text-transform: none;
+    }
+
+    .gallery-card-preview {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      background:
+        radial-gradient(110% 90% at 15% 15%, rgb(131 202 144 / 0.24), transparent 58%),
+        radial-gradient(90% 90% at 88% 82%, rgb(78 124 111 / 0.28), transparent 60%),
+        linear-gradient(135deg, var(--fill-sage) 0%, var(--canvas-wash) 48%, var(--sky-hint) 100%);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    [data-theme='dark'] .gallery-card-preview {
+      background:
+        radial-gradient(110% 90% at 15% 15%, rgb(131 202 144 / 0.16), transparent 58%),
+        radial-gradient(90% 90% at 88% 82%, rgb(78 124 111 / 0.2), transparent 60%),
+        linear-gradient(135deg, #16231e 0%, #0e1613 52%, #13201b 100%);
+    }
+
+    .gallery-card-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: none;
+      transform: none;
+      transition: transform var(--dur-base) var(--ease-out);
+      pointer-events: none;
+    }
+
+    .gallery-card:hover .gallery-card-thumb {
+      filter: none;
+      transform: none;
+    }
+
+    .gallery-card-preview::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgb(255 255 255 / 0.05) 0%, transparent 45%, rgb(0 0 0 / 0.18) 100%);
+      pointer-events: none;
+    }
+
+    .gallery-hover-bar {
+      position: static;
+      display: grid;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px 12px;
+      border-top: 1px solid var(--line);
+      background: transparent;
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    .hover-bar-btn {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      min-width: 30px;
+      height: 30px;
+      justify-self: end;
+      padding: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--well);
+      color: var(--ink-muted);
+      cursor: pointer;
+      box-shadow: var(--shadow-field);
+      transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
+    }
+
+    .hover-bar-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+
+    .hover-bar-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .hover-bar-btn:active {
+      transform: translateY(1px);
+    }
+
+    .hover-bar-btn.more:hover,
+    .hover-bar-btn.more[aria-expanded="true"],
+    .hover-bar-btn.rename:hover,
+    .hover-bar-btn.duplicate:hover,
+    .hover-bar-btn.export:hover,
+    .hover-bar-btn.publish:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-ring);
+      color: var(--accent-ink);
+    }
+
+    .hover-bar-btn.rename,
+    .hover-bar-btn.duplicate,
+    .hover-bar-btn.export,
+    .hover-bar-btn.publish {
+      color: var(--ink);
+    }
+
+    .hover-bar-btn.free-space:hover {
+      background: var(--surface-raised);
+      border-color: var(--line-hover);
+      color: var(--ink-loud);
+    }
+
+    .hover-bar-btn.delete {
+      border-color: color-mix(in srgb, var(--warn-ink) 32%, var(--line));
+      color: var(--warn-ink);
+    }
+
+    .hover-bar-btn.delete:hover {
+      background: color-mix(in srgb, var(--warn-ink) 14%, var(--surface));
+      border-color: var(--warn-ink);
+    }
+
+    .gallery-action-menu {
+      position: absolute;
+      right: 8px;
+      bottom: 0;
+      z-index: 4;
+      min-width: 172px;
+      display: grid;
+      gap: 2px;
+      padding: 5px;
+      background: var(--surface-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      box-shadow: 0 14px 30px rgb(var(--shade-rgb) / 0.16);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+    }
+
+    .gallery-action-menu[hidden] {
+      display: none;
+    }
+
+    .gallery-action-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 7px 8px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--accent-ink);
+      font-family: inherit;
+      font-size: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .gallery-action-item:hover {
+      background: var(--fill-subtle);
+    }
+
+    .gallery-action-item svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .gallery-action-item.free-space {
+      color: var(--ink-muted);
+    }
+
+    .gallery-action-item.delete {
+      margin-top: 2px;
+      padding-top: 8px;
+      color: var(--warn-ink);
+      border-top: 1px solid var(--line);
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    }
+
+    .gallery-action-item.delete:hover {
+      background: var(--fill-subtle);
+    }
+
+    .modal-close-x {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 17px;
+      line-height: 1;
+      cursor: pointer;
+      transition: all var(--dur-fast) var(--ease-standard);
+    }
+
+    .modal-close-x:hover {
+      color: var(--ink-loud);
+      background: var(--fill-subtle);
+      border-color: var(--line-strong);
+    }
+
+    #presetMetaModal .modal-header {
+      padding: 18px 24px;
+    }
+
+    #presetMetaModal .modal-body {
+      padding: 20px 24px 24px;
+      gap: 16px;
+    }
+
+    #presetMetaModal .modal-actions {
+      justify-content: flex-end;
+      padding-top: 4px;
+    }
+
+    .meta-modal-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .meta-modal-field label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+
+    .meta-modal-field input,
+    .meta-modal-field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-loud);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      resize: vertical;
+    }
+
+    .meta-modal-field input:focus,
+    .meta-modal-field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .gallery-empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius-xl);
+      padding: 48px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-raised);
+    }
+
+    .gallery-empty-title {
+      font-family: var(--font-brand);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-loud);
+    }
+
+    .gallery-empty-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      max-width: 380px;
+      line-height: 1.5;
+    }
+
+    .tab-badge {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--ink-faint);
+      margin-left: 4px;
+    }
+
+    .gallery-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      border-top: 1px solid var(--line);
+      padding: 10px 16px 12px;
+      margin-top: auto;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+    }
+
+    .gallery-card-btn {
+      color: var(--accent-ink);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .new-preset-card {
+      border: 1px dashed var(--line-strong);
+      background: var(--surface-raised);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 180px;
+      cursor: pointer;
+    }
+
+    .new-preset-card:hover {
+      border-color: var(--accent);
+      background: var(--surface);
+      box-shadow: var(--shadow-raised-hover), 0 0 0 4px var(--accent-soft);
+    }
+
+    .new-preset-icon {
+      font-size: 32px;
+      color: var(--accent-ink);
+      margin-bottom: 12px;
+      line-height: 1;
+    }
+
+    .new-preset-title {
+      font-family: var(--font-brand);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-loud);
+      margin-bottom: 4px;
+    }
+
+    .new-preset-desc {
+      font-size: 12px;
+      color: var(--ink-muted);
+      max-width: 220px;
+      line-height: 1.4;
+    }
+
+    @media (pointer: coarse), (max-width: 640px) {
+      .gallery-actions .btn {
+        min-height: 38px;
+      }
+
+      .hover-bar-btn {
+        width: 38px;
+        min-width: 38px;
+        height: 38px;
+      }
+    }
+
+    @media (hover: none), (pointer: coarse), (max-width: 760px) {
+      .gallery-card-wrap:hover,
+      .gallery-card-wrap:focus-within {
+        transform: none;
+      }
+
+      .gallery-action-menu {
+        position: static;
+        right: auto;
+        bottom: auto;
+        margin: 0 14px 12px;
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .gallery-header {
+        align-items: stretch;
+      }
+
+      .gallery-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .gallery-tabs {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .gallery-tab-btn {
+        flex: 1 1 auto;
+        padding: 7px 10px;
+        font-size: 10.5px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ambient backdrop -->
+  <!-- top bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-lockup">
+        <span class="brand-mark">samplevis</span>
+        <span class="brand-beta-badge" title="samplevis 0.1.1 (beta)">beta</span>
+      </div>
+      <span class="topbar-subtitle">preset gallery</span>
+      <button class="btn btn-ghost btn-xs" id="themeToggleBtn" type="button" data-theme-toggle aria-label="switch to dark theme" title="toggle light / dark theme"></button>
+    </div>
+  </header>
+
+  <dialog class="modal-dialog" id="deletePresetDialog" closedby="any" aria-labelledby="deletePresetTitle">
+    <div class="modal-header">
+      <h3 class="modal-title" id="deletePresetTitle">delete preset?</h3>
+      <button type="button" class="modal-close-x" id="closeDeletePresetBtn" aria-label="close" title="close [esc]">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="design-modal-subtext">this removes the saved project from your library.</p>
+      <div class="modal-actions modal-footer-end">
+        <button type="button" class="btn btn-secondary" id="cancelDeletePresetBtn">cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeletePresetBtn">delete preset</button>
+      </div>
+    </div>
+  </dialog>
+
+  <main class="gallery-container">
+    <header class="gallery-header">
+      <div class="gallery-title-wrap">
+        <h1 class="gallery-title">visual presets</h1>
+      </div>
+      <div class="gallery-actions">
+        <a href="/?preset=new_blank" class="btn btn-primary btn-sm" id="galleryNewPresetBtn" data-ui-icon="plus">new preset</a>
+        <label class="btn btn-secondary btn-sm" style="cursor: pointer;" data-ui-icon="import">
+          import
+          <input type="file" id="galleryImportInput" accept=".json,.reel.json,.zip" hidden />
+        </label>
+        <div class="gallery-tabs">
+          <button type="button" class="gallery-tab-btn active" data-filter="featured">featured</button>
+          <button type="button" class="gallery-tab-btn" data-filter="saved">saved</button>
+        </div>
+      </div>
+    </header>
+
+
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- populated dynamically -->
+    </div>
+  </main>
+
+  <!-- edit preset name / description modal -->
+  <div class="modal-backdrop" id="presetMetaModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="presetMetaModalTitle">
+      <div class="modal-header">
+        <h3 id="presetMetaModalTitle">edit preset details</h3>
+        <button type="button" class="modal-close-x" id="closePresetMetaModalBtn" aria-label="close" title="close [esc]">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="meta-modal-field">
+          <label for="presetMetaNameInput">preset name</label>
+          <input type="text" id="presetMetaNameInput" maxlength="80" placeholder="my custom visual" />
+        </div>
+        <div class="meta-modal-field">
+          <label for="presetMetaDescInput">description</label>
+          <textarea id="presetMetaDescInput" rows="3" maxlength="240" placeholder="describe the mood, shader style, or audio reaction..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="cancelPresetMetaBtn">cancel</button>
+          <button type="button" class="btn btn-primary btn-sm" id="savePresetMetaBtn">save changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/engine/loopUtils.js"></script>
+  <script src="/js/engine/audioSignals.js"></script>
+  <script src="/js/engine/motionKit.js"></script>
+  <script src="/js/engine/reelEngine.js"></script>
+  <script src="/js/presets/starterPresets.js"></script>
+  <script src="/js/services/projectBundleService.js"></script>
+  <script src="/js/services/storageAdapter.js"></script>
+  <footer style="max-width:1280px;margin:32px auto 0;padding:18px 24px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap;font-size:12px;opacity:.7;">
+    <a href="/impressum" style="color:inherit;">Impressum</a>
+    <a href="/privacy" style="color:inherit;">Privacy</a>
+    <a href="/terms" style="color:inherit;">Terms</a>
+  </footer>
+  <script src="/js/services/presetService.js"></script>
+  <script src="/js/services/templatePreviewCache.js"></script>
+  <script src="/js/uiDialogs.js"></script>
+  <script src="/js/uiIcons.js"></script>
+  <script src="/js/templates/templateRegistry.js"></script>
+  <script src="/js/templates/constellationsTemplate.js"></script>
+  <script src="/js/gallery.js"></script>
+</body>
+
+</html>
