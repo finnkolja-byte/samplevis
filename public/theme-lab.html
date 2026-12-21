@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>theme lab · samplevis</title>
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/theme-lab.css" />
+  </head>
+  <body>
+    <main class="lab">
+      <header class="lab-head">
+        <div>
+          <h1 class="lab-title">theme lab</h1>
+          <p class="lab-status" id="labStatus">brand scheme</p>
+        </div>
+        <div class="lab-head-controls">
+          <div class="lab-seg" role="group" aria-label="theme">
+            <button type="button" class="lab-seg-btn" data-theme-choice="light" aria-pressed="true">light</button>
+            <button type="button" class="lab-seg-btn" data-theme-choice="dark" aria-pressed="false">dark</button>
+          </div>
+          <label class="lab-switch">
+            <input type="checkbox" id="dynSwitch" />
+            <span class="lab-switch-track"><span class="lab-switch-thumb"></span></span>
+            <span>dynamic color</span>
+          </label>
+        </div>
+      </header>
+
+      <section class="lab-panel">
+        <h2 class="lab-panel-title">seed</h2>
+        <div class="lab-seed-row">
+          <div class="lab-drop" id="artDrop" tabindex="0" role="button" aria-label="drop artwork to seed the scheme">
+            <span>drop artwork</span>
+            <span class="lab-drop-hint">png jpg webp</span>
+            <input type="file" id="artFile" accept="image/*" hidden />
+          </div>
+          <div class="lab-drop" id="audioDrop" tabindex="0" role="button" aria-label="drop audio to seed the scheme">
+            <span>drop audio tint</span>
+            <span class="lab-drop-hint">wav mp3</span>
+            <input type="file" id="audioFile" accept="audio/*" hidden />
+          </div>
+          <div class="lab-hue">
+            <label class="lab-field-label" for="hueSlider">hue</label>
+            <input type="range" id="hueSlider" min="0" max="359" value="150" />
+          </div>
+          <div class="lab-presets" id="seedPresets" aria-label="seed presets"></div>
+        </div>
+      </section>
+
+      <section class="lab-panel">
+        <h2 class="lab-panel-title">accent roles</h2>
+        <div class="lab-roles">
+          <div class="lab-role">
+            <div class="lab-swatch" style="background: var(--md-dyn-primary); color: var(--md-dyn-on-primary)">
+              <span class="lab-swatch-name">primary</span>
+              <span><code class="lab-hex" data-token="--md-dyn-primary"></code><br /><code class="lab-hex lab-hex-sub" data-token="--md-dyn-on-primary"></code></span>
+            </div>
+            <div class="lab-swatch" style="background: var(--md-dyn-primary-container); color: var(--md-dyn-on-primary-container)">
+              <span class="lab-swatch-name">primary container</span>
+              <span><code class="lab-hex" data-token="--md-dyn-primary-container"></code><br /><code class="lab-hex lab-hex-sub" data-token="--md-dyn-on-primary-container"></code></span>
+            </div>
+          </div>
+          <div class="lab-role">
+            <div class="lab-swatch" style="background: var(--md-dyn-secondary); color: var(--md-dyn-on-secondary)">
+              <span class="lab-swatch-name">secondary</span>
+              <span><code class="lab-hex" data-token="--md-dyn-secondary"></code><br /><code class="lab-hex lab-hex-sub" data-token="--md-dyn-on-secondary"></code></span>
+            </div>
+            <div class="lab-swatch" style="background: var(--md-dyn-secondary-container); color: var(--md-dyn-on-secondary-container)">
+              <span class="lab-swatch-name">secondary container</span>
+              <span><code class="lab-hex" data-token="--md-dyn-secondary-container"></code><br /><code class="lab-hex lab-hex-sub" data-token="--md-dyn-on-secondary-container"></code></span>
+            </div>
+          </div>
+          <div class="lab-role">
+            <div class="lab-swatch" style="background: var(--md-dyn-tertiary); color: var(--md-dyn-on-tertiary)">
+              <span class="lab-swatch-name">tertiary</span>
+              <span><code class="lab-hex" data-token="--md-dyn-tertiary"></code><br /><code class="lab-hex lab-hex-sub" data-token="--md-dyn-on-tertiary"></code></span>
+            </div>
+            <div class="lab-swatch" style="background: var(--md-dyn-tertiary-container); color: var(--md-dyn-on-tertiary-container)">
+              <span class="lab-swatch-name">tertiary container</span>
+              <span><code class="lab-hex" data-token="--md-dyn-tertiary-container"></code><br /><code class="lab-hex lab-hex-sub" data-token="--md-dyn-on-tertiary-container"></code></span>
+            </div>
+          </div>
+          <div class="lab-role">
+            <div class="lab-swatch" style="background: var(--md-error); color: var(--md-on-error)">
+              <span class="lab-swatch-name">error</span>
+              <span><code class="lab-hex" data-token="--md-error"></code></span>
+            </div>
+            <div class="lab-swatch" style="background: var(--md-warning); color: var(--md-on-warning)">
+              <span class="lab-swatch-name">warning</span>
+              <span><code class="lab-hex" data-token="--md-warning"></code></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-panel">
+        <h2 class="lab-panel-title">surface ramp</h2>
+        <div class="lab-ramp">
+          <div class="lab-ramp-cell" style="background: var(--md-surface-container-lowest)">
+            <code class="lab-hex" data-token="--md-surface-container-lowest"></code>
+            <span class="lab-ramp-name">lowest</span>
+          </div>
+          <div class="lab-ramp-cell" style="background: var(--md-surface-container-low)">
+            <code class="lab-hex" data-token="--md-surface-container-low"></code>
+            <span class="lab-ramp-name">low</span>
+          </div>
+          <div class="lab-ramp-cell" style="background: var(--md-surface-container)">
+            <code class="lab-hex" data-token="--md-surface-container"></code>
+            <span class="lab-ramp-name">container</span>
+          </div>
+          <div class="lab-ramp-cell" style="background: var(--md-surface-container-high)">
+            <code class="lab-hex" data-token="--md-surface-container-high"></code>
+            <span class="lab-ramp-name">high</span>
+          </div>
+          <div class="lab-ramp-cell" style="background: var(--md-surface-container-highest)">
+            <code class="lab-hex" data-token="--md-surface-container-highest"></code>
+            <span class="lab-ramp-name">highest</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-panel">
+        <h2 class="lab-panel-title">studio chrome (current)</h2>
+        <div class="lab-btn-row">
+          <button type="button" class="btn btn-primary">primary</button>
+          <button type="button" class="btn btn-secondary">secondary</button>
+          <button type="button" class="btn btn-ghost">ghost</button>
+          <button type="button" class="btn btn-inline">inline</button>
+          <button type="button" class="btn btn-danger">danger</button>
+        </div>
+        <div class="lab-btn-row">
+          <div class="aspect-segmented" role="group" aria-label="aspect comparison">
+            <button type="button" class="active">9:16</button>
+            <button type="button">16:9</button>
+            <button type="button">1:1</button>
+          </div>
+          <button type="button" class="aspect-switcher-btn">design chip</button>
+          <input type="text" value="liquid metal" style="max-width: 190px" />
+          <input type="range" min="0" max="100" value="40" style="max-width: 170px" />
+        </div>
+        <p class="lab-compare-note">same classes the studio renders, on the same tokens: this row answers what phase 2 keeps versus replaces.</p>
+      </section>
+
+      <section class="lab-panel">
+        <h2 class="lab-panel-title">components</h2>
+        <div class="lab-btn-row">
+          <button type="button" class="lab-btn">filled</button>
+          <button type="button" class="lab-btn lab-btn-tonal">tonal</button>
+          <button type="button" class="lab-btn lab-btn-outlined">outlined</button>
+          <button type="button" class="lab-btn lab-btn-elevated">elevated</button>
+          <button type="button" class="lab-btn lab-btn-text">text</button>
+          <button type="button" class="lab-btn" disabled>disabled</button>
+        </div>
+        <div class="lab-controls-row">
+          <div class="lab-seg" role="group" aria-label="aspect">
+            <button type="button" class="lab-seg-btn" aria-pressed="true">9:16</button>
+            <button type="button" class="lab-seg-btn" aria-pressed="false">16:9</button>
+            <button type="button" class="lab-seg-btn" aria-pressed="false">1:1</button>
+          </div>
+          <button type="button" class="lab-chip" data-demo-chip>assist chip</button>
+          <button type="button" class="lab-chip is-selected" data-demo-chip>selected</button>
+          <label class="lab-field">
+            <span class="lab-field-label">preset title</span>
+            <input type="text" class="lab-field-input" value="liquid metal" />
+          </label>
+        </div>
+        <div class="lab-btn-row">
+          <label class="lab-switch">
+            <input type="checkbox" checked />
+            <span class="lab-switch-track"><span class="lab-switch-thumb"></span></span>
+            <span>mirror shards</span>
+          </label>
+          <label class="lab-hue" style="max-width: 180px">
+            <span class="lab-field-label">bloom</span>
+            <input type="range" min="0" max="100" value="40" />
+          </label>
+        </div>
+        <div class="lab-card">
+          <span class="lab-card-title">night signal</span>
+          <span class="lab-card-meta">shader · 9:16 · 42s</span>
+          <div class="lab-card-actions">
+            <button type="button" class="lab-btn lab-btn-text">open</button>
+            <button type="button" class="lab-btn lab-btn-tonal">remix</button>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="lab-btn lab-btn-tonal" id="openDialog">open dialog</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="lab-dialog" id="labDialog">
+      <h3 class="lab-dialog-title">regenerate scheme</h3>
+      <p class="lab-dialog-body">accent roles re tone from the current seed. surfaces and ink stay brand.</p>
+      <div class="lab-dialog-actions">
+        <button type="button" class="lab-btn lab-btn-text" data-dialog-close>cancel</button>
+        <button type="button" class="lab-btn" data-dialog-close>apply</button>
+      </div>
+    </dialog>
+
+    <script src="/js/services/dynamicScheme.js"></script>
+    <script src="/js/themeLab.js"></script>
+  </body>
+</html>
